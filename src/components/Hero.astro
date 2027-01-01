@@ -1,18 +1,10 @@
 ---
+import Kopf from './Kopf.astro';
 import Werkzeugwand from './Werkzeugwand.astro';
-import { kontakt } from '../data/inhalte';
 ---
 
 <div class="hero" id="start">
-  <header class="kopf container">
-    <a class="kopf__marke" href="/">workflow-digital</a>
-    <nav class="kopf__nav" aria-label="Hauptmenü">
-      <a href="#beispiele">Beispiele</a>
-      <a href="#preise">Preise</a>
-      <a href="#ueber-mich">Über mich</a>
-      <a class="kopf__telefon" href={kontakt.telefonLink}>{kontakt.telefon}</a>
-    </nav>
-  </header>
+  <Kopf />
 
   <div class="hero__inhalt container">
     <h1 class="hero__titel">

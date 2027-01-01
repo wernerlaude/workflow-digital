@@ -1,0 +1,38 @@
+---
+import Rechtliches from '../layouts/Rechtliches.astro';
+import { anschrift, kontakt } from '../data/inhalte';
+---
+
+<Rechtliches titel="Impressum" description="Impressum und Anbieterangaben zu workflow-digital.com">
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <address>
+    {anschrift.name}<br />
+    {anschrift.strasse}<br />
+    {anschrift.ort}
+  </address>
+  <p>
+    Telefon: <a href={kontakt.telefonLink}>{kontakt.telefon}</a><br />
+    E-Mail: <a href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a>
+  </p>
+  {
+    anschrift.ustId && (
+      <p>Umsatzsteuer-Identifikationsnummer nach § 27a UStG: {anschrift.ustId}</p>
+    )
+  }
+
+  <h2>Links zu anderen Websites</h2>
+  <p>
+    Diese Seite enthält Links zu anderen Websites. Für deren Inhalte sind die jeweiligen Betreiber
+    verantwortlich. Beim Setzen der Links waren keine Rechtsverstöße erkennbar. Erfahre ich von
+    einem, entferne ich den Link.
+  </p>
+
+  <h2>Urheberrecht</h2>
+  <p>
+    Texte, Bilder und Gestaltung dieser Website sind urheberrechtlich geschützt. Wenn Sie etwas
+    davon verwenden möchten, fragen Sie mich bitte vorher.
+  </p>
+
+  <h2>Bildnachweis</h2>
+  <p>Eigene Bilder.</p>
+</Rechtliches>

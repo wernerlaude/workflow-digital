@@ -1,0 +1,13 @@
+---
+import { kontakt } from '../data/inhalte';
+---
+
+<header class="kopf container">
+  <a class="kopf__marke" href="/">workflow-digital</a>
+  <nav class="kopf__nav" aria-label="Hauptmenü">
+    <a href="/#beispiele">Beispiele</a>
+    <a href="/#preise">Preise</a>
+    <a href="/#ueber-mich">Über mich</a>
+    <a class="kopf__telefon" href={kontakt.telefonLink}>{kontakt.telefon}</a>
+  </nav>
+</header>

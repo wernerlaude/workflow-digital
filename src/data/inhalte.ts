@@ -4,6 +4,15 @@ export const kontakt = {
   mail: 'mail@laude.dev',
 };
 
+// Für Impressum und Datenschutz. ustId nur eintragen, wenn es eine gibt:
+// Solange das Feld leer ist, erscheint die Zeile nicht.
+export const anschrift = {
+  name: 'Werner Laude',
+  strasse: 'Veilchenweg 9',
+  ort: '91710 Gunzenhausen',
+  ustId: '',
+};
+
 export interface Fall {
   name: string;
   detail: string;

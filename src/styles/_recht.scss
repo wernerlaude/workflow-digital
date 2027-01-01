@@ -1,0 +1,33 @@
+.recht-kopf {
+  padding-block: 1.25rem;
+  background: var(--gelb);
+  color: var(--tinte);
+}
+
+.recht {
+  padding-block: var(--raum-5) var(--raum-abschnitt);
+
+  h1 {
+    font-size: var(--titel-2);
+  }
+
+  h2 {
+    margin-block-start: var(--raum-4);
+    font-size: var(--titel-3);
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  p,
+  ul,
+  address {
+    margin-block: var(--raum-2) 0;
+    max-inline-size: 42em;
+    font-style: normal;
+  }
+
+  ul {
+    padding-inline-start: 1.25em;
+  }
+}

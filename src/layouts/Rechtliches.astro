@@ -1,0 +1,23 @@
+---
+import Layout from './Layout.astro';
+import Kopf from '../components/Kopf.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  titel: string;
+  description: string;
+}
+
+const { titel, description } = Astro.props;
+---
+
+<Layout title={`${titel} | workflow-digital`} description={description} noindex>
+  <div class="recht-kopf">
+    <Kopf />
+  </div>
+  <main class="recht container" id="inhalt">
+    <h1>{titel}</h1>
+    <slot />
+  </main>
+  <Footer />
+</Layout>
