@@ -40,5 +40,5 @@ Die Schrift Barlow kommt aus dem Paket `@fontsource/barlow` und wird mit der Sei
 - [x] Impressum und Datenschutz anlegen und im Footer verlinken
 - [x] Foto in `UeberMich.astro` einsetzen
 - [ ] Preise bestätigen, netto oder brutto ergänzen
-- [ ] `noindex` in `src/pages/index.astro` entfernen
+- [x] `noindex` in `src/pages/index.astro` entfernen
 - [x] Weiterleitung von workflow-digital.com auf landhandel.digital abschalten
