@@ -29,6 +29,10 @@
   }
 }
 
+.preishinweis {
+  margin-block-start: var(--raum-2);
+}
+
 .foerderung {
   @include zeile;
 
