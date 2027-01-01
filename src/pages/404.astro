@@ -1,0 +1,12 @@
+---
+import Rechtliches from '../layouts/Rechtliches.astro';
+import { kontakt } from '../data/inhalte';
+---
+
+<Rechtliches titel="Diese Seite gibt es nicht" description="Die aufgerufene Seite wurde nicht gefunden.">
+  <p>Vielleicht ist der Link veraltet oder die Adresse hat einen Tippfehler.</p>
+  <p>
+    <a href="/">Zur Startseite</a> oder rufen Sie mich an:{' '}
+    <a href={kontakt.telefonLink}>{kontakt.telefon}</a>
+  </p>
+</Rechtliches>

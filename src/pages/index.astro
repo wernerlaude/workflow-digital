@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Firmendaten from '../components/Firmendaten.astro';
 import Hero from '../components/Hero.astro';
 import Diagnose from '../components/Diagnose.astro';
 import Beispiel from '../components/Beispiel.astro';
@@ -11,9 +12,10 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Layout
-  title="Software nach Maß für kleine Unternehmen | workflow-digital"
+  title="Individuelle Software für kleine Unternehmen | workflow-digital"
   description="Bürokratie, Listen, doppelte Eingaben: Ich baue kleine Programme, die eine wiederkehrende Aufgabe übernehmen. Zum Festpreis, auf Ihrem eigenen Server."
 >
+  <Firmendaten slot="head" />
   <Hero />
   <main id="inhalt">
     <Diagnose />

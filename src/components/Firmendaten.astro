@@ -1,0 +1,32 @@
+---
+// Strukturierte Daten für Google. Nur auf der Startseite.
+import { anschrift, kontakt } from '../data/inhalte';
+
+const [plz, ...ort] = anschrift.ort.split(' ');
+
+const daten = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': new URL('/#firma', Astro.site).href,
+  name: 'workflow-digital',
+  url: new URL('/', Astro.site).href,
+  image: new URL('/vorschau.png', Astro.site).href,
+  description:
+    'Individuelle Software für kleine Unternehmen, die eine wiederkehrende Aufgabe übernimmt. Zum Festpreis.',
+  telephone: kontakt.telefonLink.replace('tel:', ''),
+  email: kontakt.mail,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: anschrift.strasse,
+    postalCode: plz,
+    addressLocality: ort.join(' '),
+    addressRegion: 'Bayern',
+    addressCountry: 'DE',
+  },
+  areaServed: { '@type': 'Country', name: 'Deutschland' },
+  founder: { '@type': 'Person', name: anschrift.name },
+  knowsAbout: ['Individuelle Software', 'Webanwendungen', 'Digitalisierung von Abläufen'],
+};
+---
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(daten)} />
