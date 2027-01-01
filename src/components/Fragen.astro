@@ -1,0 +1,19 @@
+---
+import { fragen } from '../data/inhalte';
+---
+
+<section class="abschnitt abschnitt--anschluss">
+  <div class="fragen container">
+    <h2 class="fragen__titel">Was Sie vorher wissen sollten</h2>
+    <div class="fragen__liste">
+      {
+        fragen.map(({ frage, antwort }, i) => (
+          <details open={i === 0}>
+            <summary>{frage}</summary>
+            <p>{antwort}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

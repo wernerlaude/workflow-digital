@@ -1,0 +1,73 @@
+---
+import { faelle } from '../data/inhalte';
+---
+
+<section class="abschnitt" id="beispiele">
+  <div class="container">
+    <h2>So sieht es in vielen Unternehmen aus</h2>
+    <p class="abschnitt__vorspann">
+      Ein erfundenes Beispiel. <strong>Tippen Sie eine Zeile an</strong> und sehen Sie, was sich ändern lässt.
+    </p>
+
+    <div class="diagnose" data-diagnose>
+      <div class="diagnose__liste">
+        {
+          faelle.map((fall, i) => (
+            <button
+              class="diagnose__zeile"
+              type="button"
+              aria-expanded={i === 0 ? 'true' : 'false'}
+              aria-controls={`fall-${i}`}
+            >
+              <span>
+                <span class="diagnose__name">{fall.name}</span>
+                <span class="diagnose__detail">{fall.detail}</span>
+              </span>
+              <span class:list={['marke', { 'marke--gut': fall.gut }]}>{fall.status}</span>
+              <svg class="diagnose__pfeil" viewBox="0 0 12 20" aria-hidden="true">
+                <path d="M2 2l8 8-8 8"></path>
+              </svg>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="diagnose__loesung" aria-live="polite">
+        {
+          faelle.map((fall, i) => (
+            <div id={`fall-${i}`} hidden={i !== 0}>
+              <h3>{fall.titel}</h3>
+              <p class="diagnose__heute">
+                <strong>Heute</strong>
+                {fall.heute}
+              </p>
+              <p class="diagnose__kuenftig">
+                <strong>Künftig</strong>
+                {fall.kuenftig}
+              </p>
+              <p class="diagnose__gewinn">{fall.gewinn}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const zeilen = document.querySelectorAll<HTMLButtonElement>('.diagnose__zeile');
+
+  zeilen.forEach((zeile) => {
+    zeile.addEventListener('click', () => {
+      zeilen.forEach((andere) => {
+        const aktiv = andere === zeile;
+        andere.setAttribute('aria-expanded', String(aktiv));
+        const loesung = document.getElementById(andere.getAttribute('aria-controls')!);
+        if (!loesung) return;
+        loesung.hidden = !aktiv;
+        // Auf dem Handy steht die Lösung unter der Liste: bei Bedarf hinscrollen.
+        if (aktiv) loesung.scrollIntoView({ block: 'nearest' });
+      });
+    });
+  });
+</script>

@@ -1,0 +1,56 @@
+:root {
+  color-scheme: light dark;
+
+  // Marke: in beiden Farbmodi gleich. Auf Gelb steht immer Tinte.
+  --gelb: #ffc300;
+  --oliv: #5a480a;
+  --tinte: #1e1b16;
+  --papier: #faf9f7;
+
+  // Flächen und Text: wechseln im Dunkelmodus.
+  --grund: var(--papier);
+  --text: var(--tinte);
+  --text-leise: #57534a;
+  --linie: #c9c6bc;
+  --dunkel: var(--tinte);
+  --sand: #efece3;
+
+  // Abstände
+  --raum-1: 0.5rem;
+  --raum-2: 1rem;
+  --raum-3: 1.5rem;
+  --raum-4: 2.25rem;
+  --raum-5: 4rem;
+  --raum-abschnitt: clamp(4rem, 9vw, 7.5rem);
+  --rand: clamp(1.25rem, 5vw, 4.5rem);
+
+  // Schrift
+  --schrift: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --text-klein: 1rem;
+  --text-normal: 1.125rem;
+  --text-gross: clamp(1.125rem, 1.6vw, 1.3rem);
+  --titel-3: 1.6rem;
+  --titel-2: clamp(2.15rem, 4.6vw, 3.6rem);
+  --titel-1: clamp(2.5rem, 6vw, 5rem);
+
+  // Formen: Bedienbares rund, Flächen mäßig
+  --radius: 0.875rem;
+  --radius-rund: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #1e1b16;
+    --text: #faf9f7;
+    --text-leise: #bdb8ab;
+    --linie: #4d493f;
+    --dunkel: #12100d;
+    --sand: #2b2720;
+  }
+}
+// Bildschirme mit großem Farbraum zeigen das Gelb so kräftig wie im PDF.
+@media (color-gamut: p3) {
+  :root {
+    --gelb: color(display-p3 0.969 0.788 0.169);
+  }
+}

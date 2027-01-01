@@ -1,0 +1,36 @@
+.ueber {
+  display: grid;
+  gap: var(--raum-4) var(--raum-5);
+
+  @media (min-width: 52rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  h2 span {
+    display: block;
+  }
+
+  &__foto {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 20rem;
+    block-size: auto;
+    border-radius: var(--radius);
+    // border: 1px solid var(--text-leise);
+    // box-shadow: 0.875rem 0.875rem 0 var(--gelb);
+    // box-shadow: 0 .1rem .5rem rgb(30 27 22 / 0.28);
+
+    @media (min-width: 52rem) {
+      grid-row: 1 / -1;
+      max-inline-size: none;
+    }
+  }
+
+  &__text {
+    display: grid;
+    align-content: start;
+    gap: 1.25rem;
+    max-inline-size: 36em;
+  }
+}

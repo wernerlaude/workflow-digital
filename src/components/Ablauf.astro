@@ -1,0 +1,33 @@
+---
+import { schritte } from '../data/inhalte';
+---
+
+<section class="abschnitt abschnitt--sand" id="preise">
+  <div class="container">
+    <h2>Vier Schritte, klare Preise</h2>
+
+    <ol class="schritte">
+      {
+        schritte.map((schritt, i) => (
+          <li class="schritte__zeile">
+            <h3>{i + 1}. {schritt.titel}</h3>
+            <p>{schritt.text}</p>
+            <p>
+              <strong class="schritte__preis">{schritt.preis}</strong>
+              {schritt.zusatz}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="foerderung">
+      <h3>Bayern zahlt bis zur Hälfte mit</h3>
+      <p>
+        Kleine gewerbliche Unternehmen können für Projekte ab 4.000 € den Digitalbonus Bayern
+        beantragen, in der Standardvariante bis zu 7.500 €. Wichtig: erst der Antrag, dann der
+        Auftrag.
+      </p>
+    </div>
+  </div>
+</section>

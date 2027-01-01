@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Diagnose from '../components/Diagnose.astro';
+import Beispiel from '../components/Beispiel.astro';
+import Ablauf from '../components/Ablauf.astro';
+import UeberMich from '../components/UeberMich.astro';
+import Fragen from '../components/Fragen.astro';
+import Kontakt from '../components/Kontakt.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Software nach Maß für kleine Unternehmen | workflow-digital"
+  description="Bürokratie, Listen, doppelte Eingaben: Ich baue kleine Programme, die eine wiederkehrende Aufgabe übernehmen. Zum Festpreis, auf Ihrem eigenen Server."
+  noindex
+>
+  <Hero />
+  <main id="inhalt">
+    <Diagnose />
+    <Beispiel />
+    <Ablauf />
+    <UeberMich />
+    <Fragen />
+    <Kontakt />
+  </main>
+  <Footer />
+</Layout>

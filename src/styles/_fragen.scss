@@ -1,0 +1,32 @@
+.fragen {
+  display: grid;
+  gap: var(--raum-3) var(--raum-5);
+
+  @media (min-width: 52rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  }
+
+  &__titel {
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  }
+
+  &__liste {
+    border-block-start: 3px solid var(--text);
+  }
+
+  details {
+    padding-block: 0.5rem 0.9rem;
+    border-block-end: 1px solid var(--linie);
+  }
+
+  summary {
+    padding-block: 0.6rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  details p {
+    max-inline-size: 38em;
+  }
+}

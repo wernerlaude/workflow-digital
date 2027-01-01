@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/werner-laude.jpg';
+---
+
+<section class="abschnitt" id="ueber-mich">
+  <div class="ueber container">
+    <Image
+      class="ueber__foto"
+      src={foto}
+      alt="Werner Laude"
+      widths={[400, 700, 1000]}
+      sizes="(min-width: 52rem) 25rem, 20rem"
+    />
+    <h2>
+      <span>Selbst entwickelt.</span>
+      <span>Persönlich betreut.</span>
+    </h2>
+    <div class="ueber__text">
+      <p>
+        Ich bin Werner Laude aus Gunzenhausen und entwickle und designe seit über 20 Jahren fürs
+        Web.
+      </p>
+      <p>
+        Was im Alltag zählt, erlebe ich direkt vor Ort: Für ein Handelsunternehmen in Mittelfranken
+        mit rund 50 Mitarbeitern habe ich acht Anwendungen gebaut und betreue sie. Damit werden
+        Touren geplant, Lieferungen erfasst, Maschinen verliehen und Urlaube eingetragen.
+      </p>
+      <p>
+        Die vorhandene Warenwirtschaft ist geblieben. Meine Programme holen sich die Daten dort ab,
+        damit niemand etwas doppelt eintippt.
+      </p>
+      <p>
+        <strong>
+          workflow-digital ist mein Angebot für kleine und mittlere Unternehmen. Sie sprechen immer
+          mit dem, der es baut.
+        </strong>
+      </p>
+    </div>
+  </div>
+</section>

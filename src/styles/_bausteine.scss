@@ -1,0 +1,123 @@
+.container {
+  inline-size: min(100% - 2 * var(--rand), 73.75rem);
+  margin-inline: auto;
+}
+
+.abschnitt {
+  padding-block: var(--raum-abschnitt);
+
+  &--anschluss {
+    padding-block-start: 0;
+  }
+
+  &--sand {
+    background: var(--sand);
+  }
+
+  &--gelb {
+    background: var(--gelb);
+    color: var(--tinte);
+  }
+
+  &__vorspann {
+    margin-block-start: var(--raum-2);
+    max-inline-size: 46em;
+  }
+}
+
+.knopf {
+  display: inline-block;
+  padding: 0.8rem 1.75rem;
+  border: 2px solid var(--tinte);
+  border-radius: var(--radius-rund);
+  background: var(--tinte);
+  color: var(--papier);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: #3a352b;
+  }
+
+  &:focus-visible {
+    outline-color: var(--tinte);
+  }
+
+  &--rand {
+    border-color: currentcolor;
+    background: transparent;
+    color: var(--text);
+
+    &:hover {
+      background: var(--gelb);
+      border-color: var(--gelb);
+      color: var(--tinte);
+    }
+
+    &:focus-visible {
+      outline-color: currentcolor;
+    }
+  }
+
+  &--breit {
+    inline-size: 100%;
+  }
+}
+
+.feld {
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 0.8rem 1.4rem;
+  border: 2px solid var(--tinte);
+  border-radius: var(--radius-rund);
+  background: #fff;
+  color: var(--tinte);
+
+  &::placeholder {
+    color: #6b675d;
+    opacity: 1;
+  }
+
+  &--mehrzeilig {
+    display: block;
+    padding-inline: 1rem;
+    border-radius: var(--radius);
+    resize: vertical;
+  }
+}
+
+.marke {
+  flex: none;
+  padding: 0.2rem 0.75rem;
+  border: 2px solid var(--text);
+  border-radius: var(--radius-rund);
+  background: var(--text);
+  color: var(--grund);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.3;
+
+  &--gut {
+    border-color: currentcolor;
+    background: transparent;
+    color: inherit;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -6rem;
+  inset-inline-start: var(--raum-2);
+  z-index: 1;
+  padding: var(--raum-1) var(--raum-2);
+  background: var(--tinte);
+  color: var(--papier);
+
+  &:focus {
+    inset-block-start: var(--raum-1);
+  }
+}

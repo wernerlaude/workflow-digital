@@ -1,0 +1,130 @@
+export const kontakt = {
+  telefon: '0178 135 3439',
+  telefonLink: 'tel:+491781353439',
+  mail: 'mail@laude.dev',
+};
+
+export interface Fall {
+  name: string;
+  detail: string;
+  status: string;
+  gut?: boolean;
+  titel: string;
+  heute: string;
+  kuenftig: string;
+  gewinn: string;
+}
+
+export const faelle: Fall[] = [
+  {
+    name: 'Stunden',
+    detail: 'Zettel, Lohnabrechnung, Auswertung',
+    status: 'Doppelt getippt',
+    titel: 'Stunden kommen direkt vom Handy',
+    heute: 'Zettel einsammeln, entziffern, abtippen, nachfragen.',
+    kuenftig: 'Jeder trägt seine Zeit vor Ort ein. Das Büro sieht sie sofort.',
+    gewinn: 'Gewonnen: die Abende vor der Lohnabrechnung.',
+  },
+  {
+    name: 'Bürokratie',
+    detail: 'Nachweise, Protokolle, Formulare',
+    status: 'Frisst Zeit',
+    titel: 'Einmal erfassen, Nachweis fertig',
+    heute: 'Dieselben Angaben in mehrere Formulare schreiben, ausdrucken, abheften.',
+    kuenftig: 'Daten einmal eingeben. Das Programm füllt die Formulare aus und legt sie ab.',
+    gewinn: 'Gewonnen: Nachweise, die bei einer Prüfung sofort da sind.',
+  },
+  {
+    name: 'Aufgaben von unterwegs',
+    detail: 'Anrufe, Notizen, Sprachnachrichten',
+    status: 'Geht verloren',
+    titel: 'Einsprechen, und die Aufgabe steht im Plan',
+    heute: 'Anruf im Büro, Notiz auf einem Zettel, später vergessen.',
+    kuenftig: 'Sprachmemo aufnehmen. Daraus wird eine Aufgabe mit Name und Termin.',
+    gewinn: 'Gewonnen: weniger Rückfragen zwischen Außendienst und Büro.',
+  },
+  {
+    name: 'Geräte, Fahrzeuge, Räume',
+    detail: 'Standort, Verleih, Reservierung',
+    status: 'Auf Zuruf',
+    titel: 'Ein Kalender für alles, was sich alle teilen',
+    heute: 'Zettel am Schlüsselbrett und drei Telefonate.',
+    kuenftig: 'Antippen, Zeitraum wählen, gebucht. Alle sehen denselben Stand.',
+    gewinn: 'Gewonnen: keine doppelte Zusage, kein Suchen.',
+  },
+  {
+    name: 'Urlaub',
+    detail: 'Antrag, Freigabe, Teamübersicht',
+    status: 'Drei Listen',
+    titel: 'Auf einen Blick sehen, wer da ist',
+    heute: 'Urlaubszettel, Wandkalender, Excel-Liste. Und jede sagt etwas anderes.',
+    kuenftig: 'Antrag am Handy, ein Klick zur Freigabe, fertige Übersicht fürs Team.',
+    gewinn: 'Gewonnen: Planung ohne Überraschung am Montagmorgen.',
+  },
+  {
+    name: 'Rechnungen',
+    detail: 'Fertiges Programm, Übergabe an Steuerberater',
+    status: 'Läuft',
+    gut: true,
+    titel: 'Hier brauchen Sie mich nicht',
+    heute: 'Ein fertiges Programm erledigt das zuverlässig.',
+    kuenftig: 'Bleibt, wie es ist. Mit einer Schnittstelle bekommt es die Stunden automatisch geliefert.',
+    gewinn: 'Gewonnen: Geld, das Sie nicht ausgeben.',
+  },
+];
+
+export const angebot = [
+  { text: '24 Ziegel ersetzen', preis: '204,00 €' },
+  { text: 'Anschlussblech am Kamin', preis: '185,00 €' },
+  { text: 'Arbeitszeit, 6 Stunden', preis: '372,00 €' },
+];
+
+export const schritte = [
+  {
+    titel: 'Gespräch',
+    text: 'Sie erzählen mir, was sich ständig wiederholt. Ich sage ehrlich, ob sich eine eigene Software lohnt oder eine fertige reicht.',
+    preis: 'Kostenlos',
+    zusatz: '30 Minuten',
+  },
+  {
+    titel: 'Klickbarer Entwurf',
+    text: 'Sie testen den Ablauf am Bildschirm, bevor Ihre Software gebaut wird. Danach steht der Festpreis.',
+    preis: '490 €',
+    zusatz: 'wird bei Auftrag angerechnet',
+  },
+  {
+    titel: 'Ihre Software',
+    text: 'Die erste Version erledigt eine Aufgabe komplett. Was noch fehlt, zeigt der Alltag: Kleine Änderungen in den ersten vier Wochen sind kostenlos.',
+    preis: 'ab 2.900 €',
+    zusatz: 'Festpreis',
+  },
+  {
+    titel: 'Betreuung',
+    text: 'Danach halte ich alles am Laufen: Updates, Sicherung und Hilfe, wenn etwas hakt. Sie rufen an, ich bin dran.',
+    preis: 'ab 79 €',
+    zusatz: 'im Monat',
+  },
+];
+
+export const fragen = [
+  {
+    frage: 'Passt das auch zu meiner Branche?',
+    antwort: 'Meistens ja. Entscheidend ist nicht die Branche, sondern ob sich eine Aufgabe oft genug wiederholt. Das klären wir im ersten Gespräch.',
+  },
+  {
+    frage: 'Wem gehört die Software?',
+    antwort: 'Ihnen. Sie läuft auf einem eigenen Server, der auf Ihren Namen gemietet ist. Ich richte ihn ein. Ihre Daten liegen dort und nicht in der Cloud eines Software-Anbieters.',
+  },
+  {
+    frage: 'Muss ich meine bisherigen Programme ablösen?',
+    antwort: 'Nein. Ihre Software ergänzt, was Sie haben, und übernimmt Daten, wo es eine Schnittstelle gibt.',
+  },
+  {
+    frage: 'Wie sind unsere Firmendaten geschützt?',
+    antwort: 'Der Server steht in Deutschland, die Verbindung ist verschlüsselt, und die Daten werden regelmäßig gesichert. Dazu kommt eine Zugangskontrolle je Mitarbeiter: Jeder sieht nur, was er sehen soll. Bei Bedarf ist die Software nur über ein VPN erreichbar, also über einen geschützten Zugang für Ihre Firma. Den Vertrag zur Auftragsverarbeitung nach DSGVO bekommen Sie von mir dazu.',
+  },
+  {
+    frage: 'Gehen meine Daten an eine KI?',
+    antwort: 'Nur wenn Ihre Software eine KI-Funktion hat, etwa für Fotos oder Sprachmemos. Dann klären wir vorher, welche Daten das sind und welcher Vertrag dafür nötig ist.',
+  },
+];

@@ -1,0 +1,177 @@
+#!/usr/bin/env bash
+#
+# Baut workflow-digital.com und laedt die Seite auf den Server.
+# LÄUFT AUF DEM MAC, als normaler User:
+#
+#   bin/hoch                baut und laedt hoch
+#   bin/hoch --probe        zeigt nur, was passieren wuerde
+#   bin/hoch --erstes-mal   nur beim allerersten Upload
+#
+# Vorlage ist bin/hoch aus Webagentur (webdesign-webpages.de). Dort steht
+# ausfuehrlich, warum rsync so und nicht anders aufgerufen wird. Kurz:
+#   - --delete, damit oben genau das liegt, was der Build erzeugt hat
+#   - kein -p, kein --chmod: Apples rsync kann Letzteres nicht, und mit -p
+#     kaemen die 600er-Rechte vom Mac mit (403 bei Bildern)
+set -euo pipefail
+
+ZIEL=root@178.104.25.221
+ZIEL_PFAD=/home/workflow/dist
+ZIEL_USER=workflow
+ADRESSE=https://workflow-digital.com
+
+rot()  { printf '\033[31m%s\033[0m\n' "$*"; }
+gruen(){ printf '\033[32m%s\033[0m\n' "$*"; }
+info() { printf '\033[2m%s\033[0m\n' "$*"; }
+
+PROBE=""
+ERSTES_MAL=""
+case "${1:-}" in
+  "")           ;;
+  --probe)      PROBE="--dry-run"; info "Probelauf: es wird nichts geaendert." ;;
+  --erstes-mal) ERSTES_MAL=1 ;;
+  *)            rot "Unbekannt: $1. Erlaubt sind --probe und --erstes-mal."; exit 1 ;;
+esac
+
+cd "$(dirname "$0")/.."
+
+# --- Vorprüfungen --------------------------------------------------------
+
+# Nur Hinweise, kein Abbruch. status statt diff: So zaehlen auch neue
+# Dateien, die noch nie in Git waren.
+if [ ! -d .git ]; then
+  rot "Hinweis: Das Projekt liegt noch nicht in Git. Es gibt kein Zurück."
+elif [ -n "$(git status --porcelain)" ]; then
+  rot "Hinweis: Es liegen ungesicherte Änderungen. Der hochgeladene Stand"
+  rot "gehört dann zu keinem Commit."
+fi
+
+# --- Bauen ---------------------------------------------------------------
+
+info "yarn build …"
+yarn run build
+
+if [ ! -f dist/index.html ]; then
+  rot "FEHLER: dist/index.html fehlt. Der Build hat nichts Brauchbares erzeugt."
+  exit 1
+fi
+
+# Was vor dem Livegang noch offen ist. Gesucht wird im Gebauten, nicht im
+# Quelltext: Es zaehlt, was der Besucher bekommt.
+if grep -q 'name="robots" content="noindex"' dist/index.html; then
+  rot "Hinweis: Die Seite steht auf noindex. Google nimmt sie nicht auf."
+fi
+if ! grep -q '<form[^>]*method="post"[^>]*action="http' dist/index.html; then
+  rot "Hinweis: PUBLIC_FORM_URL fehlt. Das Kontaktformular verschickt nichts."
+fi
+if ! grep -qi 'impressum' dist/index.html || ! grep -qi 'datenschutz' dist/index.html; then
+  rot "Hinweis: Impressum oder Datenschutz ist nicht verlinkt."
+fi
+
+# --- Das Netz unter --delete ---------------------------------------------
+#
+# Auf diesem Server liegen mehrere Seiten. Stimmt ZIEL_PFAD nicht, raeumt
+# --delete eine fremde weg. Deshalb reicht es nicht, dass am Ziel
+# irgendeine index.html liegt: Es muss unsere sein, erkennbar an der
+# canonical-Adresse.
+info "Sehe nach, was in $ZIEL_PFAD liegt …"
+if ! ssh "$ZIEL" "id $ZIEL_USER >/dev/null 2>&1"; then
+  rot "FEHLER: Den User $ZIEL_USER gibt es auf dem Server nicht, oder ssh klappt nicht."
+  rot "ZIEL_USER und ZIEL_PFAD oben im Skript prüfen."
+  exit 1
+fi
+
+if [ -n "$ERSTES_MAL" ]; then
+  # Nur in ein leeres oder noch nicht vorhandenes Verzeichnis.
+  if ! ssh "$ZIEL" "[ -z \"\$(ls -A $ZIEL_PFAD 2>/dev/null)\" ]"; then
+    rot "FEHLER: $ZIEL_PFAD ist nicht leer. --erstes-mal räumt nichts weg."
+    rot "Alte Seite zur Seite legen: ssh $ZIEL 'mv $ZIEL_PFAD $ZIEL_PFAD-alt'"
+    exit 1
+  fi
+  ssh "$ZIEL" "mkdir -p $ZIEL_PFAD"
+elif ! ssh "$ZIEL" "grep -q 'rel=\"canonical\" href=\"$ADRESSE' $ZIEL_PFAD/index.html 2>/dev/null"; then
+  rot "FEHLER: In $ZIEL_PFAD liegt nicht die Seite von $ADRESSE."
+  rot "Noch nie hochgeladen? Dann einmal: bin/hoch --erstes-mal"
+  rot "Sonst stimmt der Pfad nicht, und --delete würde am falschen Ort räumen."
+  exit 1
+fi
+
+# --- Hochladen -----------------------------------------------------------
+#
+# Der Schrägstrich hinter dist/ ist bedeutungstragend: Mit ihm wandert der
+# INHALT, ohne ihn laege die Seite danach unter dist/dist/.
+info "rsync nach $ZIEL:$ZIEL_PFAD …"
+AUSGABE=$(rsync -rltz --delete --verbose --human-readable --stats $PROBE \
+                --exclude '.DS_Store' \
+                dist/ "$ZIEL:$ZIEL_PFAD/")
+
+WEG=$(printf '%s\n' "$AUSGABE" | grep '^deleting ' || true)
+echo
+if [ -n "$WEG" ]; then
+  WORT="Weggeräumt"
+  [ -n "$PROBE" ] && WORT="Würde wegräumen"
+  rot "$WORT ($(printf '%s\n' "$WEG" | wc -l | tr -d ' ')):"
+  printf '%s\n' "$WEG" | sed 's/^deleting /  /'
+else
+  info "Nichts wegzuräumen."
+fi
+echo
+printf '%s\n' "$AUSGABE" | grep -E '^(Number of files|Total file size|Total transferred)' | sed 's/^/  /' || true
+
+if [ -n "$PROBE" ]; then
+  echo
+  gruen "Probelauf beendet. Oben steht, was gelöscht würde."
+  gruen "Sieht die Löschliste richtig aus: dasselbe noch einmal ohne --probe."
+  exit 0
+fi
+
+# Grosses X: Ausfuehrbit nur fuer Verzeichnisse, nicht fuer Dateien.
+# "user:" ohne Gruppe nimmt dessen Hauptgruppe. Auf dem Server gehoert
+# /home/workflow der Gruppe www-data, nicht einer Gruppe workflow.
+ssh "$ZIEL" "chmod -R a+rX $ZIEL_PFAD && chown -R $ZIEL_USER: $ZIEL_PFAD"
+
+# --- Nachsehen, ob es wirklich oben ist ----------------------------------
+
+pruefe() { curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$1" || true; }
+
+info "Rufe $ADRESSE/ auf …"
+ANTWORT=$(pruefe "$ADRESSE/")
+FEHLER=""
+echo
+case "$ANTWORT" in
+  200)     gruen "Läuft. Die Startseite antwortet mit 200." ;;
+  301|302) rot   "Die Dateien sind oben, aber nginx leitet die Domain noch weiter ($ANTWORT)."
+           rot   "Der vhost muss auf root $ZIEL_PFAD umgestellt werden."
+           FEHLER=1 ;;
+  000)     rot   "Keine Antwort von der Startseite. nginx-Log ansehen."; FEHLER=1 ;;
+  *)       rot   "Die Startseite antwortet mit $ANTWORT, erwartet war 200."; FEHLER=1 ;;
+esac
+
+# Eine Seite, die steht, sagt ueber ihre Dateien nichts aus. Deshalb je ein
+# Stylesheet, ein Bild und eine Schrift. Schleife statt "ls | head": mit
+# pipefail steigt das Skript sonst lautlos aus.
+if [ "$ANTWORT" = 200 ]; then
+  for ENDUNG in css webp woff2; do
+    for DATEI in dist/_astro/*."$ENDUNG"; do
+      [ -f "$DATEI" ] || continue
+      NAME=$(basename "$DATEI")
+      A=$(pruefe "$ADRESSE/_astro/$NAME")
+      if [ "$A" = 200 ]; then
+        gruen "Lesbar: $NAME"
+      else
+        rot "$NAME antwortet mit $A, erwartet war 200."
+        FEHLER=1
+      fi
+      break
+    done
+  done
+fi
+
+echo
+if [ -d .git ]; then
+  info "Stand: $(git log -1 --format='%h %s' 2>/dev/null || echo 'noch kein Commit')"
+fi
+if [ -n "$FEHLER" ]; then
+  rot "Hochgeladen, aber die Prüfung ist nicht sauber. Siehe oben."
+  exit 1
+fi
+gruen "Fertig: $ADRESSE"

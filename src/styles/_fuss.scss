@@ -1,0 +1,23 @@
+.fuss {
+  padding-block: var(--raum-3);
+  background: var(--dunkel);
+  color: var(--papier);
+  font-size: var(--text-klein);
+
+  &__inhalt,
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--raum-3);
+  }
+
+  &__inhalt {
+    justify-content: space-between;
+  }
+
+  p,
+  a {
+    padding-block: 0.6rem;
+  }
+}

@@ -1,0 +1,51 @@
+---
+import { kontakt } from '../data/inhalte';
+
+const ziel = import.meta.env.PUBLIC_FORM_URL || undefined;
+---
+
+<section class="abschnitt abschnitt--gelb" id="kontakt">
+  <div class="kontakt container">
+    <div class="kontakt__text">
+      <h2>Was soll ich Ihnen abnehmen?</h2>
+      <p>Ein Satz genügt. Ich rufe Sie zurück, und wir sprechen eine halbe Stunde darüber.</p>
+      <a class="kontakt__telefon" href={kontakt.telefonLink}>{kontakt.telefon}</a>
+      <a class="kontakt__mail" href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a>
+    </div>
+
+    <form class="formular" method="post" action={ziel} data-kontakt>
+      <div class="formular__feld">
+        <label for="aufgabe">Ihre Aufgabe</label>
+        <textarea class="feld feld--mehrzeilig" id="aufgabe" name="aufgabe" rows="3" placeholder="Excel-Listen abgleichen" required></textarea>
+      </div>
+      <div class="formular__paar">
+        <div class="formular__feld">
+          <label for="name">Name</label>
+          <input class="feld" id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="formular__feld">
+          <label for="telefon">Telefon</label>
+          <input class="feld" id="telefon" name="telefon" type="tel" autocomplete="tel" required />
+        </div>
+      </div>
+      <div class="formular__falle" aria-hidden="true">
+        <label for="webseite">Bitte leer lassen</label>
+        <input id="webseite" name="webseite" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <button class="knopf knopf--breit" type="submit">Rückruf anfragen</button>
+      <p class="formular__status" role="status" data-status></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Ohne PUBLIC_FORM_URL wird nichts verschickt, nur ein Hinweis gezeigt.
+  const formular = document.querySelector<HTMLFormElement>('[data-kontakt]');
+  const status = document.querySelector<HTMLElement>('[data-status]');
+
+  formular?.addEventListener('submit', (event) => {
+    if (formular.hasAttribute('action')) return;
+    event.preventDefault();
+    if (status) status.textContent = 'Testversion: Das Formular ist noch nicht verbunden. Bitte rufen Sie an.';
+  });
+</script>

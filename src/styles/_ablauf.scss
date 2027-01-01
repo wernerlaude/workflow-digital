@@ -1,0 +1,45 @@
+@mixin zeile {
+  display: grid;
+  gap: 0.4rem var(--raum-4);
+
+  @media (min-width: 52rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: baseline;
+  }
+}
+
+.schritte {
+  margin-block-start: var(--raum-4);
+  padding: 0;
+  border-block-start: 3px solid var(--text);
+  list-style: none;
+
+  &__zeile {
+    @include zeile;
+
+    padding-block: var(--raum-3);
+    border-block-end: 1px solid var(--linie);
+  }
+
+  &__preis {
+    display: block;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+}
+
+.foerderung {
+  @include zeile;
+
+  margin-block-start: var(--raum-4);
+
+  p {
+    grid-column: 2 / -1;
+    max-inline-size: 42em;
+
+    @media (max-width: 51.99rem) {
+      grid-column: auto;
+    }
+  }
+}

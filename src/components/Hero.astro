@@ -1,0 +1,59 @@
+---
+import Werkzeugwand from './Werkzeugwand.astro';
+import { kontakt } from '../data/inhalte';
+---
+
+<div class="hero" id="start">
+  <header class="kopf container">
+    <a class="kopf__marke" href="/">workflow-digital</a>
+    <nav class="kopf__nav" aria-label="Hauptmenü">
+      <a href="#beispiele">Beispiele</a>
+      <a href="#preise">Preise</a>
+      <a href="#ueber-mich">Über mich</a>
+      <a class="kopf__telefon" href={kontakt.telefonLink}>{kontakt.telefon}</a>
+    </nav>
+  </header>
+
+  <div class="hero__inhalt container">
+    <h1 class="hero__titel">
+      <span>Software nach Maß.</span>
+      <span class="hero__titel-zwei">Mehr Zeit für Ihre Kunden.</span>
+    </h1>
+
+    <div class="hero__text">
+      <p class="hero__vorspann">
+        Bürokratie, Listen, doppelte Eingaben: Ich baue Ihnen ein kleines Programm, das genau die
+        Aufgabe übernimmt, die Sie jede Woche aufhält. Zum Festpreis, auf Ihrem eigenen Server.
+      </p>
+
+      <form class="hero__formular" action="#kontakt" data-hero-formular>
+        <label for="hero-aufgabe">Welche Büroarbeit kostet Sie am meisten Zeit?</label>
+        <div class="hero__eingabe">
+          <input class="feld" id="hero-aufgabe" type="text" placeholder="Excel-Listen abgleichen" />
+          <button class="knopf" type="submit">Zeit gewinnen</button>
+        </div>
+        <p class="hero__hinweis">Danach nur noch Name und Telefon. Ich rufe Sie zurück.</p>
+      </form>
+    </div>
+
+    <Werkzeugwand />
+  </div>
+</div>
+
+<script>
+  // Nimmt die Eingabe aus dem Hero mit ins Kontaktformular.
+  const formular = document.querySelector<HTMLFormElement>('[data-hero-formular]');
+
+  formular?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const eingabe = document.querySelector<HTMLInputElement>('#hero-aufgabe');
+    const aufgabe = document.querySelector<HTMLTextAreaElement>('#aufgabe');
+    const name = document.querySelector<HTMLInputElement>('#name');
+
+    if (eingabe?.value.trim() && aufgabe) aufgabe.value = eingabe.value.trim();
+
+    const ziel = aufgabe?.value ? name : aufgabe;
+    document.querySelector('#kontakt')?.scrollIntoView();
+    ziel?.focus({ preventScroll: true });
+  });
+</script>

@@ -1,0 +1,123 @@
+.diagnose {
+  display: grid;
+  gap: var(--raum-4) var(--raum-5);
+  margin-block-start: var(--raum-4);
+
+  @media (min-width: 52rem) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  &__liste {
+    border-block-start: 3px solid var(--text);
+  }
+
+  &__zeile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--raum-2);
+    inline-size: 100%;
+    padding: 1rem 0.875rem;
+    border: 0;
+    border-block-end: 1px solid var(--linie);
+    background: transparent;
+    color: var(--text);
+    text-align: start;
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background: color-mix(in srgb, var(--gelb) 28%, transparent);
+      }
+    }
+
+    .marke {
+      margin-inline-start: auto;
+    }
+
+    &:focus-visible {
+      outline-offset: -3px;
+    }
+
+    &[aria-expanded='true'] {
+      background: var(--gelb);
+      color: var(--tinte);
+
+      .diagnose__detail {
+        color: #4d4a42;
+      }
+
+      .marke:not(.marke--gut) {
+        border-color: var(--tinte);
+        background: var(--tinte);
+        color: var(--papier);
+      }
+    }
+  }
+
+  &__pfeil {
+    flex: none;
+    inline-size: 0.7rem;
+    block-size: 1.15rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__name,
+  &__detail {
+    display: block;
+    line-height: 1.35;
+  }
+
+  &__name {
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  &__detail {
+    color: var(--text-leise);
+    font-size: var(--text-klein);
+  }
+
+  &__loesung {
+    > div {
+      scroll-margin-block: var(--raum-3);
+    }
+
+    // Platz für die längste Lösung, damit beim Umschalten nichts springt.
+    min-block-size: 20rem;
+
+    h3 {
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+      text-wrap: balance;
+    }
+
+    p {
+      margin-block-start: 1.1rem;
+    }
+
+    strong {
+      display: block;
+    }
+  }
+
+  &__heute {
+    color: var(--text-leise);
+  }
+
+  &__kuenftig {
+    font-size: 1.25rem;
+    line-height: 1.5;
+
+    strong {
+      font-size: var(--text-normal);
+    }
+  }
+
+  &__gewinn {
+    font-weight: 600;
+  }
+}
