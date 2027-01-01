@@ -35,10 +35,10 @@ Die Schrift Barlow kommt aus dem Paket `@fontsource/barlow` und wird mit der Sei
 
 ## Vor dem Livegang
 
-- [ ] `.env` aus `.env.example` anlegen und `PUBLIC_FORM_URL` setzen
-- [ ] Im Rails-Backend die Felder `aufgabe`, `name`, `telefon` annehmen und das Honeypot-Feld `webseite` prüfen
-- [ ] Impressum und Datenschutz anlegen und im Footer verlinken
-- [ ] Foto in `UeberMich.astro` einsetzen
+- [x] `.env` aus `.env.example` anlegen und `PUBLIC_FORM_URL` setzen
+- [x] Im Rails-Backend die Felder `aufgabe`, `name`, `telefon` annehmen und das Honeypot-Feld `webseite` prüfen
+- [x] Impressum und Datenschutz anlegen und im Footer verlinken
+- [x] Foto in `UeberMich.astro` einsetzen
 - [ ] Preise bestätigen, netto oder brutto ergänzen
 - [ ] `noindex` in `src/pages/index.astro` entfernen
-- [ ] Weiterleitung von workflow-digital.com auf landhandel.digital abschalten
+- [x] Weiterleitung von workflow-digital.com auf landhandel.digital abschalten

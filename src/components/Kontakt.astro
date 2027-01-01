@@ -13,7 +13,7 @@ const ziel = import.meta.env.PUBLIC_FORM_URL || undefined;
       <a class="kontakt__mail" href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a>
     </div>
 
-    <form class="formular" method="post" action={ziel} data-kontakt>
+    <form class="formular" method="post" action={ziel} data-kontakt data-telefon={kontakt.telefon}>
       <div class="formular__feld">
         <label for="aufgabe">Ihre Aufgabe</label>
         <textarea class="feld feld--mehrzeilig" id="aufgabe" name="aufgabe" rows="3" placeholder="Excel-Listen abgleichen" required></textarea>
@@ -42,10 +42,56 @@ const ziel = import.meta.env.PUBLIC_FORM_URL || undefined;
   // Ohne PUBLIC_FORM_URL wird nichts verschickt, nur ein Hinweis gezeigt.
   const formular = document.querySelector<HTMLFormElement>('[data-kontakt]');
   const status = document.querySelector<HTMLElement>('[data-status]');
+  const knopf = formular?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const geladen = performance.now();
 
-  formular?.addEventListener('submit', (event) => {
-    if (formular.hasAttribute('action')) return;
+  const melde = (text: string) => {
+    if (status) status.textContent = text;
+  };
+
+  const anruf = `Bitte rufen Sie mich an: ${formular?.dataset.telefon}`;
+  const hinweise: Record<string, string> = {
+    pflichtfelder: 'Bitte füllen Sie alle drei Felder aus.',
+    telefon: 'Bitte prüfen Sie die Telefonnummer.',
+    zu_schnell: 'Das ging sehr schnell. Bitte schicken Sie das Formular noch einmal ab.',
+    zu_viele: `Von Ihrem Anschluss kamen gerade mehrere Anfragen. ${anruf}`,
+  };
+  const fehlschlag = `Ihre Anfrage konnte nicht verschickt werden. ${anruf}`;
+
+  formular?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (status) status.textContent = 'Testversion: Das Formular ist noch nicht verbunden. Bitte rufen Sie an.';
+
+    if (!formular.hasAttribute('action')) {
+      melde(`Testversion: Das Formular ist noch nicht verbunden. ${anruf}`);
+      return;
+    }
+
+    const daten = new FormData(formular);
+    // Spamschutz: Das Backend weist ab, was in unter drei Sekunden kommt.
+    daten.set('dauer', String(Math.round(performance.now() - geladen)));
+
+    if (knopf) knopf.disabled = true;
+    melde('Wird verschickt …');
+
+    try {
+      const antwort = await fetch(formular.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: daten,
+        signal: AbortSignal.timeout?.(20_000),
+      });
+      const ergebnis = await antwort.json();
+
+      if (ergebnis.ok) {
+        formular.reset();
+        melde('Danke, Ihre Anfrage ist angekommen. Ich rufe Sie zurück.');
+      } else {
+        melde(hinweise[ergebnis.fehler] ?? fehlschlag);
+      }
+    } catch {
+      melde(fehlschlag);
+    } finally {
+      if (knopf) knopf.disabled = false;
+    }
   });
 </script>
