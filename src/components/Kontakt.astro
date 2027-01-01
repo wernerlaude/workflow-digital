@@ -35,6 +35,11 @@ const ziel = import.meta.env.PUBLIC_FORM_URL || undefined;
       <button class="knopf knopf--breit" type="submit">Rückruf anfragen</button>
       <p class="formular__status" role="status" data-status></p>
     </form>
+
+    <div class="danke" tabindex="-1" data-danke hidden>
+      <p class="danke__titel">Danke, Ihre Anfrage ist angekommen.</p>
+      <p>Ich rufe Sie zurück.</p>
+    </div>
   </div>
 </section>
 
@@ -43,7 +48,30 @@ const ziel = import.meta.env.PUBLIC_FORM_URL || undefined;
   const formular = document.querySelector<HTMLFormElement>('[data-kontakt]');
   const status = document.querySelector<HTMLElement>('[data-status]');
   const knopf = formular?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const danke = document.querySelector<HTMLElement>('[data-danke]');
   const geladen = performance.now();
+
+  // Nach dem Absenden steht die Bestätigung an der Stelle des Formulars.
+  const zeigeDanke = (gesendet: boolean) => {
+    if (formular) formular.hidden = gesendet;
+    if (danke) danke.hidden = !gesendet;
+  };
+
+  // Wer danach oben noch eine Aufgabe einträgt, bekommt das Formular zurück.
+  document.addEventListener(
+    'submit',
+    (event) => {
+      if ((event.target as Element).matches('[data-hero-formular]')) zeigeDanke(false);
+    },
+    { capture: true },
+  );
+  document.addEventListener(
+    'click',
+    (event) => {
+      if ((event.target as Element).closest('a[href$="#kontakt"]')) zeigeDanke(false);
+    },
+    { capture: true },
+  );
 
   const melde = (text: string) => {
     if (status) status.textContent = text;
@@ -84,7 +112,9 @@ const ziel = import.meta.env.PUBLIC_FORM_URL || undefined;
 
       if (ergebnis.ok) {
         formular.reset();
-        melde('Danke, Ihre Anfrage ist angekommen. Ich rufe Sie zurück.');
+        melde('');
+        zeigeDanke(true);
+        danke?.focus();
       } else {
         melde(hinweise[ergebnis.fehler] ?? fehlschlag);
       }

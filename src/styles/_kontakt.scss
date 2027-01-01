@@ -58,4 +58,29 @@
   &__status:empty {
     display: none;
   }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.danke {
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: var(--radius);
+  background: var(--tinte);
+  color: var(--papier);
+  font-size: var(--text-gross);
+
+  &:focus {
+    outline: none;
+  }
+
+  &__titel {
+    margin-block-end: var(--raum-2);
+    color: var(--gelb);
+    font-size: var(--titel-2);
+    font-weight: 800;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
 }
