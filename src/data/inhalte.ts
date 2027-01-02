@@ -152,7 +152,7 @@ export const fragen = [
   },
   {
     frage: 'Muss ich meine bisherigen Programme ablösen?',
-    antwort: 'Nein. Ihre Software ergänzt, was Sie haben, und übernimmt Daten, wo es eine Schnittstelle gibt.',
+    antwort: 'Nein. Software nach Maß ergänzt, was Sie haben, und übernimmt Daten, wo es eine Schnittstelle gibt.',
   },
   {
     frage: 'Wie sind unsere Firmendaten geschützt?',
