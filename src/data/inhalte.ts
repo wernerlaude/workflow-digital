@@ -49,7 +49,7 @@ export const faelle: Fall[] = [
     status: 'Geht verloren',
     titel: 'Einsprechen, und die Aufgabe steht im Plan',
     heute: 'Anruf im Büro, Notiz auf einem Zettel, später vergessen.',
-    kuenftig: 'Sprachmemo aufnehmen. Daraus wird eine Aufgabe mit Name und Termin.',
+    kuenftig: 'Ihr Mitarbeiter spricht unterwegs ins Handy, was zu tun ist. Im Büro erscheint es als Aufgabe, mit Name und Termin.',
     gewinn: 'Gewonnen: weniger Rückfragen zwischen Außendienst und Büro.',
   },
   {
@@ -58,7 +58,7 @@ export const faelle: Fall[] = [
     status: 'Auf Zuruf',
     titel: 'Ein Kalender für alles, was sich alle teilen',
     heute: 'Zettel am Schlüsselbrett und drei Telefonate.',
-    kuenftig: 'Antippen, Zeitraum wählen, gebucht. Alle sehen denselben Stand.',
+    kuenftig: 'Wer den Transporter braucht, trägt sich im Kalender ein. Alle anderen sehen sofort, dass er weg ist.',
     gewinn: 'Gewonnen: keine doppelte Zusage, kein Suchen.',
   },
   {
@@ -66,9 +66,9 @@ export const faelle: Fall[] = [
     detail: 'Antrag, Freigabe, Teamübersicht',
     status: 'Drei Listen',
     titel: 'Auf einen Blick sehen, wer da ist',
-    heute: 'Urlaubszettel, Wandkalender, Excel-Liste. Und jede sagt etwas anderes.',
-    kuenftig: 'Antrag am Handy, ein Klick zur Freigabe, fertige Übersicht fürs Team.',
-    gewinn: 'Gewonnen: Planung ohne Überraschung am Montagmorgen.',
+    heute: 'Urlaubszettel, Wandkalender, Excel-Liste. Und überall steht etwas anderes.',
+    kuenftig: 'Der Mitarbeiter trägt seinen Urlaubswunsch am Handy ein. Sie geben ihn frei. Danach sehen alle im Kalender, wer wann fehlt.',
+    gewinn: 'Gewonnen: Sie sehen vorher, wenn es eng wird.',
   },
   {
     name: 'Rechnungen',
