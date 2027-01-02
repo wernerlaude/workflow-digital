@@ -7,16 +7,17 @@ const ziel = import.meta.env.PUBLIC_FORM_URL || undefined;
 <section class="abschnitt abschnitt--gelb" id="kontakt">
   <div class="kontakt container">
     <div class="kontakt__text">
-      <h2>Was soll ich Ihnen abnehmen?</h2>
-      <p>Ein Satz genügt. Ich rufe Sie zurück, und wir sprechen eine halbe Stunde darüber.</p>
+      <h2>Was kann ich für Sie tun?</h2>
+      <p>Ein Satz genügt. Ich rufe Sie zurück, und wir sprechen darüber.</p>
+      <p>Oder rufen Sie mich direkt an:</p>
       <a class="kontakt__telefon" href={kontakt.telefonLink}>{kontakt.telefon}</a>
       <a class="kontakt__mail" href={`mailto:${kontakt.mail}`}>{kontakt.mail}</a>
     </div>
 
     <form class="formular" method="post" action={ziel} data-kontakt data-telefon={kontakt.telefon}>
       <div class="formular__feld">
-        <label for="aufgabe">Ihre Aufgabe</label>
-        <textarea class="feld feld--mehrzeilig" id="aufgabe" name="aufgabe" rows="3" placeholder="Excel-Listen abgleichen" required></textarea>
+        <label for="aufgabe">Sagen Sie mir, was Sie benötigen</label>
+        <textarea class="feld feld--mehrzeilig" id="aufgabe" name="aufgabe" rows="3" placeholder="Worum geht es?" required></textarea>
       </div>
       <div class="formular__paar">
         <div class="formular__feld">

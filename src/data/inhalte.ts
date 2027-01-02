@@ -82,6 +82,32 @@ export const faelle: Fall[] = [
   },
 ];
 
+// Startseite: dieselben drei Zeilen, einmal in Excel, einmal im Programm.
+export const absprachen = [
+  {
+    excel: ['Mü.', '3', 'ab 10', 's. Fr. Berger'],
+    name: 'Müller',
+    regel: '3 % Rabatt ab 10 Stück',
+    status: 'Gilt',
+    gut: true,
+  },
+  {
+    excel: ['Schu.', 'xx', 'n. Do!', 'gelb = ??'],
+    name: 'Schuster',
+    regel: 'Donnerstags keine Lieferung',
+    status: 'Beachten',
+    gut: false,
+  },
+  {
+    excel: ['Kita L.', '(x)', '12/26', 'NICHT LÖSCHEN'],
+    name: 'Kita Lerchenweg',
+    regel: 'Sonderpreis bis Dezember 2026',
+    status: 'Abgelaufen',
+    gut: false,
+  },
+];
+
+// /angebote-schreiben-handwerk/: Positionen im Angebotsentwurf.
 export const angebot = [
   { text: '24 Ziegel ersetzen', preis: '204,00 €' },
   { text: 'Anschlussblech am Kamin', preis: '185,00 €' },

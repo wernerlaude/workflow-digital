@@ -1,0 +1,81 @@
+---
+// Gerüst für die Beispielseiten: Auftritt, Problem mit Bild, Ablauf in drei
+// Schritten, Grenze und Kosten nebeneinander, Kontaktformular.
+import Layout from './Layout.astro';
+import Kopf from '../components/Kopf.astro';
+import Kontakt from '../components/Kontakt.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  titel: [string, string];
+  vorspann: string;
+  zusage: string;
+  schritte: { titel: string; text: string }[];
+}
+
+const { title, description, titel, vorspann, zusage, schritte } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <div class="hero hero--beispiel">
+    <Kopf />
+    <div class="hero__inhalt container">
+      <h1 class="hero__titel">
+        <span>{titel[0]}</span>
+        <span class="hero__titel-zwei">{titel[1]}</span>
+      </h1>
+      <div class="hero__text">
+        <p class="hero__vorspann">{vorspann}</p>
+        <p><strong>{zusage}</strong></p>
+        <a class="knopf" href="#kontakt">Zeigen Sie mir, was bei uns geht</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="inhalt">
+    <section class="abschnitt">
+      <div class="container">
+        <div class="problem">
+          <div>
+            <slot name="problem" />
+          </div>
+          <slot name="bild" />
+        </div>
+        <ol class="folge">
+          {
+            schritte.map((schritt, i) => (
+              <li>
+                <h3>
+                  {i + 1}. {schritt.titel}
+                </h3>
+                <p>{schritt.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="abschnitt abschnitt--sand">
+      <div class="gegenueber container">
+        <div>
+          <slot name="grenze" />
+        </div>
+        <div>
+          <h2>Was es kostet</h2>
+          <p>
+            Das erste Gespräch ist kostenlos. Ein klickbarer Entwurf kostet 490 €, Ihre Software gibt
+            es ab 2.900 € zum Festpreis. Als Kleinunternehmer nach § 19 UStG berechne ich keine
+            Umsatzsteuer. <a href="/#preise">Alle Schritte und Preise</a>
+          </p>
+          <slot name="kosten" />
+        </div>
+      </div>
+    </section>
+
+    <Kontakt />
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,62 @@
+---
+import Beispielseite from '../layouts/Beispielseite.astro';
+import Zeilenkarte from '../components/Zeilenkarte.astro';
+---
+
+<Beispielseite
+  title="USt-IdNr. prüfen: alle Kunden auf einmal | workflow-digital"
+  description="Alle EU-Kunden in einem Durchgang beim Bundeszentralamt prüfen, mit Name und Anschrift. Abweichungen stehen oben, der Nachweis bleibt gespeichert."
+  titel={['USt-IdNr. prüfen.', 'Alle Kunden auf einmal.']}
+  vorspann="Wer ins EU-Ausland liefert, braucht gültige Nummern und einen Nachweis dazu. Ihr Programm fragt alle Kunden in einem Durchgang beim Bundeszentralamt für Steuern ab und zeigt Ihnen zuerst, was nicht stimmt."
+  zusage="Jede Antwort bleibt mit Datum und Uhrzeit gespeichert."
+  schritte={[
+    {
+      titel: 'Kunden holen',
+      text: 'Das Programm liest die Kunden aus Ihrer Warenwirtschaft. Niemand tippt etwas ab.',
+    },
+    {
+      titel: 'Abfragen',
+      text: 'Ein Klick prüft alle Nummern, jeweils mit Name, Straße, Postleitzahl und Ort.',
+    },
+    {
+      titel: 'Klären',
+      text: 'Abweichungen stehen oben. Ihre Buchhaltung entscheidet, was zu tun ist.',
+    },
+  ]}
+>
+  <Zeilenkarte
+    slot="bild"
+    titel="Prüfung vom 2. Januar"
+    zeilen={[
+      { name: 'Forno Rossi', text: 'Bozen, Italien', status: 'Ungültig' },
+      { name: 'Moulin Blanc', text: 'Colmar, Frankreich', status: 'Straße weicht ab' },
+      { name: 'Bäckerei Huber', text: 'Linz, Österreich', status: 'Bestätigt', gut: true },
+    ]}
+  />
+
+  <Fragment slot="problem">
+    <h2>Gültig heißt nicht, dass alles stimmt</h2>
+    <p class="abschnitt__vorspann">
+      Kunden ziehen um oder benennen sich um. Die Nummer bleibt gültig, aber die Anschrift in Ihren
+      Unterlagen passt nicht mehr. Im Formular des Amts prüft das niemand regelmäßig für hundert
+      Kunden. Mit dem Programm, das ich für Sie baue, läuft es so:
+    </p>
+  </Fragment>
+
+  <Fragment slot="grenze">
+    <h2>Wann Sie das nicht brauchen</h2>
+    <p>
+      Haben Sie nur eine Handvoll Kunden im EU-Ausland, reicht das kostenlose Formular des
+      Bundeszentralamts.
+    </p>
+    <p>
+      Das Programm holt die Bestätigungen ein und hebt sie auf. Eine steuerliche Beratung ersetzt es
+      nicht.
+    </p>
+  </Fragment>
+
+  <p slot="kosten">
+    <strong>Genau das habe ich schon gebaut</strong>, für ein Handelsunternehmen in Mittelfranken. Ich
+    binde Ihre Kundendaten an, ob sie in der Warenwirtschaft stehen oder in einer Excel-Liste.
+  </p>
+</Beispielseite>

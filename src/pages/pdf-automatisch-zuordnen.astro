@@ -1,0 +1,62 @@
+---
+import Beispielseite from '../layouts/Beispielseite.astro';
+import Zeilenkarte from '../components/Zeilenkarte.astro';
+---
+
+<Beispielseite
+  title="PDF automatisch aufteilen und zuordnen | workflow-digital"
+  description="Ein Stapel Berichte in einem PDF: Ihr Programm teilt ihn auf, liest die Nummern und legt jeden Bericht beim richtigen Vorgang ab. Ohne Abtippen."
+  titel={['PDFs einsortieren.', 'Ohne Ausdrucken und Abtippen.']}
+  vorspann="Ein ganzer Stapel Berichte kommt als ein einziges PDF. Ihr Programm teilt ihn auf, liest die Nummer auf jedem Bericht und legt ihn dort ab, wo er hingehört."
+  zusage="Was es nicht sicher zuordnen kann, legt es Ihnen vor."
+  schritte={[
+    {
+      titel: 'Hineinziehen',
+      text: 'Sie ziehen das PDF ins Programm, so wie es gekommen ist.',
+    },
+    {
+      titel: 'Aufteilen und lesen',
+      text: 'Aus dem Stapel werden einzelne Berichte. Nummer und wichtige Werte liest das Programm aus.',
+    },
+    {
+      titel: 'Ablegen',
+      text: 'Jeder Bericht hängt am richtigen Vorgang und ist auch nach Jahren zu finden.',
+    },
+  ]}
+>
+  <Zeilenkarte
+    slot="bild"
+    titel="Befunde_Dezember.pdf"
+    zeilen={[
+      { name: 'Bericht 1', text: 'Probe 2031, Müller', status: 'Abgelegt', gut: true },
+      { name: 'Bericht 2', text: 'Probe 2032, Schuster', status: 'Abgelegt', gut: true },
+      { name: 'Bericht 3', text: 'Nummer nicht lesbar', status: 'Bitte prüfen' },
+    ]}
+  />
+
+  <Fragment slot="problem">
+    <h2>Wo Berichte verloren gehen</h2>
+    <p class="abschnitt__vorspann">
+      Das PDF wird ausgedruckt, verteilt und abgeheftet. Werte tippt jemand ab, und zwei Jahre
+      später sucht einer den halben Vormittag nach einem Blatt. Mit dem Programm, das ich für Sie
+      baue, läuft es so:
+    </p>
+  </Fragment>
+
+  <Fragment slot="grenze">
+    <h2>Wann sich das lohnt</h2>
+    <p>
+      Wenn regelmäßig Dokumente kommen, die immer gleich aufgebaut sind: Laborbefunde, Lieferscheine
+      oder Prüfberichte. Sind es nur ein paar im Monat, sind Sie von Hand schneller.
+    </p>
+    <p>
+      Ändert der Absender das Aussehen seiner Berichte, passe ich das Programm an. Das gehört zur
+      Betreuung.
+    </p>
+  </Fragment>
+
+  <p slot="kosten">
+    <strong>Genau das habe ich schon gebaut</strong>, für die Laborbefunde eines Handelsunternehmens in
+    Mittelfranken. Ich richte es auf Ihre Dokumente ein.
+  </p>
+</Beispielseite>

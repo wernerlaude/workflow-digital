@@ -6,7 +6,7 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: center;
 
-    .angebot {
+    .absprachen {
       order: -1;
     }
   }
@@ -16,6 +16,151 @@
     justify-items: start;
     gap: 1.25rem;
     max-inline-size: 34em;
+  }
+}
+
+.absprachen {
+  overflow: hidden;
+  background: var(--grund);
+  border: 3px solid var(--text);
+  border-radius: var(--radius);
+
+  // Die alte Tabelle bleibt in beiden Farbmodi hell, wie in Excel.
+  &__alt {
+    padding: clamp(1rem, 2.4vw, 1.9rem);
+    background: #e4e2da;
+    color: var(--tinte);
+
+    h3 {
+      font-size: 1.125rem;
+      font-weight: 600;
+    }
+
+    table {
+      inline-size: 100%;
+      margin-block-start: 0.75rem;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+
+    th,
+    td {
+      padding: 0.35rem 0.5rem;
+      border: 1px solid #b4b0a4;
+      text-align: start;
+    }
+
+    th {
+      background: #f3f1ea;
+      color: #57534a;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    // Bunt ohne erkennbares System, das ist der Witz daran.
+    tr:nth-child(1) td:nth-child(3),
+    tr:nth-child(3) td:nth-child(5) {
+      background: #f0a98c;
+    }
+
+    tr:nth-child(1) td:nth-child(5),
+    tr:nth-child(2) td:nth-child(2),
+    tr:nth-child(2) td:nth-child(5) {
+      background: var(--gelb);
+    }
+
+    tr:nth-child(2) td:nth-child(4),
+    tr:nth-child(3) td:nth-child(3) {
+      background: #b9cfa4;
+    }
+  }
+
+  &__neu {
+    padding: clamp(1.25rem, 2.4vw, 1.9rem);
+    border-block-start: 3px solid var(--text);
+
+    ul {
+      margin: var(--raum-1) 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--raum-2);
+      padding-block: 0.75rem;
+      border-block-end: 1px solid var(--linie);
+    }
+  }
+
+  &__name,
+  &__regel {
+    display: block;
+    line-height: 1.35;
+  }
+
+  &__name {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  &__regel,
+  &__hinweis {
+    color: var(--text-leise);
+    font-size: var(--text-klein);
+  }
+
+  &__hinweis {
+    margin-block-start: var(--raum-2);
+  }
+}
+
+// Drei Beispiele nebeneinander, als ein zusammenhängender gelber Block.
+.weitere {
+  &__liste {
+    display: grid;
+    gap: 3px;
+    overflow: hidden;
+    margin: var(--raum-4) 0 0;
+    padding: 0;
+    border: 3px solid var(--tinte);
+    border-radius: var(--radius);
+    background: var(--tinte);
+    color: var(--tinte);
+    list-style: none;
+
+    @media (min-width: 52rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    li {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      background: var(--gelb);
+    }
+
+    svg {
+      display: block;
+      inline-size: 100%;
+      aspect-ratio: 5 / 3;
+      background: #e4e2da;
+    }
+
+    .knopf {
+      margin: 0 var(--raum-3) var(--raum-3);
+      justify-self: start;
+    }
+  }
+
+  &__text {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    padding: var(--raum-3);
   }
 }
 

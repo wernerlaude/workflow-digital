@@ -1,0 +1,69 @@
+// Beispielseiten, siehe layouts/Beispielseite.astro
+.hero--beispiel {
+  .hero__text {
+    grid-column: 1 / -1;
+    justify-items: start;
+  }
+
+  .hero__vorspann {
+    text-wrap: pretty;
+  }
+}
+
+.problem {
+  display: grid;
+  gap: var(--raum-4) var(--raum-5);
+
+  @media (min-width: 52rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+
+  .absprachen__neu {
+    border: 0;
+  }
+
+  .absprachen__titel {
+    font-size: var(--titel-3);
+    font-weight: 800;
+    letter-spacing: 0;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+}
+
+.folge {
+  display: grid;
+  gap: var(--raum-3) var(--raum-4);
+  margin-block-start: var(--raum-5);
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 52rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding-block-start: var(--raum-2);
+    border-block-start: 3px solid var(--text);
+  }
+}
+
+.gegenueber {
+  display: grid;
+  gap: var(--raum-5);
+
+  @media (min-width: 52rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  > div {
+    display: grid;
+    align-content: start;
+    gap: var(--raum-2);
+    max-inline-size: 34em;
+  }
+}

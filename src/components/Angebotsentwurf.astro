@@ -1,0 +1,38 @@
+---
+// Dachfoto wird Angebotsentwurf. Steht auf /angebote-schreiben-handwerk/.
+import Dachfoto from './Dachfoto.astro';
+import { angebot } from '../data/inhalte';
+---
+
+<div class="angebot">
+  <div class="angebot__fotos">
+    <Dachfoto />
+    <svg viewBox="0 0 300 180" role="img" aria-label="Gezeichnetes Foto: Kamin mit losem Anschlussblech">
+      <path d="M0 130L300 90V180H0z" fill="#8B877C"></path>
+      <path d="M0 158L300 122" stroke="#57534A" stroke-width="4"></path>
+      <path d="M100 34h104v84l-104 16z" fill="#57534A"></path>
+      <path d="M100 60h104M100 86h104M136 34v26M172 34v26M118 60v26M154 60v26M136 86v26M172 86v26" stroke="#8B877C" stroke-width="3"></path>
+      <path d="M90 20h124v16H90z" fill="#1E1B16"></path>
+      <path d="M88 132l126-18 16 16-130 20zM204 116l26-24 10 34z" fill="#FAF9F7"></path>
+    </svg>
+  </div>
+
+  <div class="angebot__inhalt">
+    <h3>Angebotsentwurf</h3>
+    <dl class="angebot__liste">
+      {
+        angebot.map((position) => (
+          <div>
+            <dt>{position.text}</dt>
+            <dd>{position.preis}</dd>
+          </div>
+        ))
+      }
+      <div class="angebot__summe">
+        <dt>Summe ohne MwSt.</dt>
+        <dd>761,00 €</dd>
+      </div>
+    </dl>
+    <p class="angebot__hinweis">Beispiel mit erfundenen Daten</p>
+  </div>
+</div>

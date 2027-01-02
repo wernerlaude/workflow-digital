@@ -1,0 +1,29 @@
+---
+// Karte mit Zeilen und Status, für den Auftritt der Beispielseiten.
+interface Props {
+  titel: string;
+  zeilen: { name: string; text: string; status: string; gut?: boolean }[];
+}
+
+const { titel, zeilen } = Astro.props;
+---
+
+<div class="absprachen">
+  <div class="absprachen__neu">
+    <h2 class="absprachen__titel">{titel}</h2>
+    <ul>
+      {
+        zeilen.map((zeile) => (
+          <li>
+            <span>
+              <span class="absprachen__name">{zeile.name}</span>
+              <span class="absprachen__regel">{zeile.text}</span>
+            </span>
+            <span class:list={['marke', { 'marke--gut': zeile.gut }]}>{zeile.status}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="absprachen__hinweis">Beispiel mit erfundenen Daten</p>
+  </div>
+</div>

@@ -1,59 +1,118 @@
 ---
-import { angebot } from '../data/inhalte';
+import Dachfoto from './Dachfoto.astro';
+import { absprachen } from '../data/inhalte';
 ---
 
-<section class="abschnitt abschnitt--anschluss">
+<section class="abschnitt abschnitt--sand">
   <div class="beispiel container">
     <div class="beispiel__text">
-      <h2>Vom Dachfoto zum Angebot</h2>
+      <h2>Die Excel-Liste, die nur eine Person versteht</h2>
       <p>
-        Ein Beispiel aus dem Handwerk: Der Dachdecker macht Fotos und nimmt Maß. Das Programm
-        stellt daraus einen Entwurf mit seinen eigenen Preisen zusammen. Er prüft, ändert und
-        schickt ab.
+        Fast jeder Betrieb hat so eine: über Jahre gewachsen, voller Farben und Formeln. Und nur Frau
+        Berger weiß, was Gelb bedeutet. Ist sie im Urlaub, traut sich keiner ran.
       </p>
-      <p><strong>Ohne seine Freigabe geht nichts an den Kunden.</strong></p>
       <p>
-        Genauso geht es überall, wo aus Fotos, Maßen oder Notizen ein Angebot wird: im Gartenbau, in
-        der Gebäudereinigung oder im Messebau.
+        Ich mache daraus ein kleines Programm, das nach Ihren Regeln arbeitet. Jeder kann es bedienen,
+        und niemand überschreibt etwas aus Versehen. Ihre anderen Programme bleiben, die Daten holt es
+        sich dort ab.
       </p>
-      <a class="knopf knopf--rand" href="#kontakt">So etwas Ähnliches würde mir auch weiterhelfen</a>
+      <p><strong>So etwas gibt es nicht fertig zu kaufen, weil es Ihre Regeln sind.</strong></p>
+      <a class="knopf knopf--rand" href="#kontakt">Ja, das würde uns weiterhelfen</a>
     </div>
 
-    <div class="angebot">
-      <div class="angebot__fotos">
-        <svg viewBox="0 0 300 180" role="img" aria-label="Gezeichnetes Foto: Dachfläche mit zwei fehlenden Ziegeln">
-          <path d="M0 60L300 20V180H0z" fill="#8B877C"></path>
-          <path d="M0 92L300 56M0 124L300 92M0 156L300 128M40 56v32M100 48v32M160 40v32M220 32v32M70 84v32M130 77v32M250 62v32M40 120v31M100 113v32M220 100v32M70 149v31M130 143v37M190 138v42M250 132v48" stroke="#57534A" stroke-width="4" fill="none"></path>
-          <path d="M130 77l62-7v34l-62 6zM160 107l60-6v33l-60 6z" fill="#1E1B16"></path>
-        </svg>
-        <svg viewBox="0 0 300 180" role="img" aria-label="Gezeichnetes Foto: Kamin mit losem Anschlussblech">
-          <path d="M0 130L300 90V180H0z" fill="#8B877C"></path>
-          <path d="M0 158L300 122" stroke="#57534A" stroke-width="4"></path>
-          <path d="M100 34h104v84l-104 16z" fill="#57534A"></path>
-          <path d="M100 60h104M100 86h104M136 34v26M172 34v26M118 60v26M154 60v26M136 86v26M172 86v26" stroke="#8B877C" stroke-width="3"></path>
-          <path d="M90 20h124v16H90z" fill="#1E1B16"></path>
-          <path d="M88 132l126-18 16 16-130 20zM204 116l26-24 10 34z" fill="#FAF9F7"></path>
-        </svg>
+    <div class="absprachen">
+      <div class="absprachen__alt">
+        <h3>Liste_neu_FINAL_3.xlsx</h3>
+        <table aria-label="Heute: eine Excel-Tabelle mit Kürzeln und Farben, die kaum jemand versteht">
+          <thead aria-hidden="true">
+            <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+          </thead>
+          <tbody>
+            {
+              absprachen.map((zeile, i) => (
+                <tr>
+                  <th>{i + 2}</th>
+                  {zeile.excel.map((zelle) => (
+                    <td>{zelle}</td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
 
-      <div class="angebot__inhalt">
-        <h3>Angebotsentwurf</h3>
-        <dl class="angebot__liste">
+      <div class="absprachen__neu">
+        <h3>Absprachen mit Kunden</h3>
+        <ul>
           {
-            angebot.map((position) => (
-              <div>
-                <dt>{position.text}</dt>
-                <dd>{position.preis}</dd>
-              </div>
+            absprachen.map((zeile) => (
+              <li>
+                <span>
+                  <span class="absprachen__name">{zeile.name}</span>
+                  <span class="absprachen__regel">{zeile.regel}</span>
+                </span>
+                <span class:list={['marke', { 'marke--gut': zeile.gut }]}>{zeile.status}</span>
+              </li>
             ))
           }
-          <div class="angebot__summe">
-            <dt>Summe ohne MwSt.</dt>
-            <dd>761,00 €</dd>
-          </div>
-        </dl>
-        <p class="angebot__hinweis">Beispiel mit erfundenen Daten</p>
+        </ul>
+        <p class="absprachen__hinweis">Beispiel mit erfundenen Daten</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="abschnitt">
+  <div class="weitere container">
+    <h2>Weitere Beispiele</h2>
+    <ul class="weitere__liste">
+      <li>
+        <Dachfoto />
+        <div class="weitere__text">
+          <h3>Angebote schreiben</h3>
+          <p>Aus Fotos von der Baustelle wird ein Entwurf mit Ihren eigenen Preisen.</p>
+        </div>
+        <a class="knopf" href="/angebote-schreiben-handwerk/">Vom Foto zum Angebot</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gezeichnet: Kundenliste mit zwei Haken und einer Abweichung">
+          <path d="M62 24h176v156H62z" fill="#FAF9F7"></path>
+          <path d="M62 24h176v28H62z" fill="#1E1B16"></path>
+          <path d="M78 78h92M78 116h70M78 154h84" stroke="#57534A" stroke-width="9"></path>
+          <path d="M198 76l8 9 16-19M198 152l8 9 16-19" fill="none" stroke="#1E1B16" stroke-width="7"></path>
+          <path d="M192 99h36v34h-36z" fill="#FFC300"></path>
+          <path d="M202 108l16 16M218 108l-16 16" stroke="#1E1B16" stroke-width="6"></path>
+        </svg>
+        <div class="weitere__text">
+          <h3>USt-IdNr. prüfen</h3>
+          <p>
+            Alle EU-Kunden auf einmal beim Bundeszentralamt abfragen. Abweichungen sehen Sie sofort,
+            der Nachweis bleibt gespeichert.
+          </p>
+        </div>
+        <a class="knopf" href="/ust-idnr-pruefen/">Von der Liste zum Nachweis</a>
+      </li>
+      <li>
+        <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gezeichnet: Ein dickes PDF wird auf drei Mappen verteilt">
+          <path d="M44 36h84v116H44z" fill="#57534A"></path>
+          <path d="M36 28h84v116H36z" fill="#8B877C"></path>
+          <path d="M28 20h84v116H28z" fill="#FAF9F7"></path>
+          <path d="M28 20h84v34H28z" fill="#1E1B16"></path>
+          <path d="M42 74h56M42 92h56M42 110h36" stroke="#57534A" stroke-width="7"></path>
+          <path d="M140 84h22M162 40v94M162 40h22M162 87h22M162 134h22" fill="none" stroke="#1E1B16" stroke-width="5"></path>
+          <path d="M190 20h28l7 8h47v32h-82zM190 67h28l7 8h47v32h-82zM190 114h28l7 8h47v32h-82z" fill="#FFC300"></path>
+          <path d="M190 35h82v25h-82zM190 82h82v25h-82zM190 129h82v25h-82z" fill="#1E1B16"></path>
+        </svg>
+        <div class="weitere__text">
+          <h3>PDFs einsortieren</h3>
+          <p>
+            Laborbefunde kommen gesammelt in einem PDF. Das Programm ordnet jeden der richtigen Probe
+            zu.
+          </p>
+        </div>
+        <a class="knopf" href="/pdf-automatisch-zuordnen/">Vom Stapel zur Ablage</a>
+      </li>
+    </ul>
   </div>
 </section>
